@@ -1,0 +1,6 @@
+Human: ola
+AI: ola
+Human: tudo bem
+AI: tudo 
+Human: /sair
+AI: /sair
