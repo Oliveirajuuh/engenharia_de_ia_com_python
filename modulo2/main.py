@@ -1,4 +1,3 @@
-"""Módulo 2."""
 """
 # PROJETO 2 — CHAT COM MEMÓRIA PERSISTENTE
 
@@ -19,41 +18,39 @@
 - Dicionários para representar mensagens (ex: {"role": "human", "content": "..."} )
 """
 
-with open("./modulo2/historico.txt", "r") as arquivo:
-    historico = arquivo.read()
+from pathlib import Path
+
+from engenharia_de_ia_com_python import carregar, salvar
+from engenharia_de_ia_com_python.historico import formatar_role
+
+CAMINHO = Path(__file__).parent / "historico.txt"
 
 
-lista_mensagens = historico.split("\n")
+def responder(mensagem: str) -> str:
+    return mensagem[:5]
 
-historico = [
-{"role": msg.split(": ")[0].lower(),
- "content": msg.split(": ")[1]
- }
-  for msg in lista_mensagens[:-1]
-  ]
-novo_historico = []
 
-print("------Historico-----")
-for msg in historico:
-    role = msg.get("role")
-    content = msg.get("content")
-    print(f"{role.capitalize()}: {content.capitalize()}")
-    print("="*15)
-entrada_usuario = input("Human: ")
+def main() -> None:
+    historico = carregar(CAMINHO)
 
-while entrada_usuario.lower().strip() != "/stop":
-    resposta_ia = f"AI: {entrada_usuario[:5]}"
-    print(resposta_ia)
-
-  novo_historico.append({"role": "human", "content": entrada_usuario})
-  novo_historico.append({"role": "ai", "content": resposta_ia})
-
+    print("------Historico-----")
+    for msg in historico:
+        print(f"{formatar_role(msg['role'])}: {msg['content']}")
+        print("=" * 15)
 
     entrada_usuario = input("Human: ")
+    while entrada_usuario.lower().strip() != "/stop":
+        resposta = responder(entrada_usuario)
+        print(f"AI: {resposta}")
+        salvar(
+            CAMINHO,
+            [
+                {"role": "human", "content": entrada_usuario},
+                {"role": "ai", "content": resposta},
+            ],
+        )
+        entrada_usuario = input("Human: ")
 
-    #Salva o historico novo
-    with open("./modulo2/historico.txt", "a") as arquivo:
-        for msg in novo_historico:
-            role = msg.get("role")
-            content = msg.get("content")
-            arquivo.write(f"{role.capitalize()}: {content.capitalize()}\n")
+
+if __name__ == "__main__":
+    main()

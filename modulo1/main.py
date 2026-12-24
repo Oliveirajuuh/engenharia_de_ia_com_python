@@ -30,35 +30,20 @@
 - está dentro do intervalo aceitável? (bool)
 """
 
-# Inputs do usuário
+from engenharia_de_ia_com_python import empacotar_prompt
+
 role = input("Digite a role: ")
 tom_de_voz = input("Digite o tom de voz: ")
 tarefa = input("Digite a tarefa: ")
 numero_maximo_de_palavras = int(input("Digite o número máximo de palavras: "))
 
-# Outputs
-## Estrutura do prompt final
-prompt_final = f"""
-# Role
-Você é um(a){role} com experiência.
+prompt_final, palavras_estimadas, dentro_do_intervalo = empacotar_prompt(
+    role,
+    tom_de_voz,
+    tarefa,
+    numero_maximo_de_palavras,
+)
 
-# Tom de voz
-Você deve falar {tom_de_voz}.
-
-# Tarefa
-Você deve realizar a tarefa: {tarefa}.
-
-# Instruções
-Pense passo a passo antes de responder.
-"""
-
-## Quantidade de palavras estimada
-palavras_estimadas = len(prompt_final) // 6.11
-
-## Está dentro do intervalo aceitável?
-dentro_do_intervalo = numero_maximo_de_palavras - 10 <= palavras_estimadas <= numero_maximo_de_palavras + 10
-
-# Outputs
 print(f"Prompt final: {prompt_final}")
 print(f"Quantidade de palavras estimada: {palavras_estimadas}")
 print(f"Está dentro do intervalo aceitável? {dentro_do_intervalo}")
